@@ -1,0 +1,179 @@
+@prefix : <https://models.SAAI.dk/Foundation/Vocabulary#> .
+@prefix grddl: <http://www.w3.org/2003/g/data-view#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+:Landscape a skos:Concept;
+  skos:prefLabel "Landscape"@en;
+  skos:broader :Entity;
+  skos:definition "An actualized subset of a Space representing implemented structure within the structural boundary of that Space."@en;
+  skos:scopeNote "A Landscape shares the structural admissibility of its Space. Semantic views over a Space or Landscape are expressed through Lenses rather than by changing the Landscape's structural boundary."@en;
+  skos:inScheme :Core-Concepts .
+
+:Space a skos:Concept;
+  skos:definition "A structurally delimited context defining possible or eligible participation."@en;
+  skos:inScheme :Core-Concepts;
+  skos:prefLabel "Space"@en;
+  skos:broader :Entity .
+
+:c_cdd21648 a skos:Concept;
+  skos:inScheme :ProcessConcepts;
+  skos:topConceptOf :ProcessConcepts;
+  skos:prefLabel "ProcessInstanceLandscape"@en, "Plan"@da, "Plan"@nl;
+  skos:altLabel "Årshjul"@da .
+
+:Person a skos:Concept;
+  skos:definition "An Agent that is a human being, possessing an inherent capacity for agency, regardless of the degree to which that capacity can be exercised."@en;
+  skos:scopeNote "A Person is an individual human being, regardless of their organizational participation, social roles or ability to act at a particular time. A person may hold multiple roles, participate in multiple relationships and be associated with multiple identifiers and digital identities without ceasing to be the same individual. A Person is distinct from the information objects and digital representations used to describe or identify them. Organizational roles, responsibilities, memberships and access rights are modeled separately through their respective relationships and assignments. The concept refers to actual human individuals, including living and deceased persons. Fictional or hypothetical persons are outside its intended scope."@en;
+  skos:inScheme :Core-Concepts;
+  skos:prefLabel "Person"@en, "Person"@da, "Persoon"@nl;
+  skos:altLabel "Mens"@nl, "Human"@en, "Menneske"@da;
+  skos:editorialNote "The definition draws on UFO's treatment of identity and persistence, FOAF's distinction between persons and their representations, and ORG's separation of individuals from organizational memberships and roles. The concept deliberately excludes digital identities, organizational roles and information representations from the definition of Person."@en;
+  skos:broader :Agent;
+  dct:references <https://schema.org/Person>, <http://xmlns.com/foaf/spec/>, <https://www.w3.org/TR/vocab-org/> .
+
+:Organization a skos:Concept;
+  skos:definition "An Agent constituted through an organized social arrangement that enables collective action toward a shared purpose and maintains an identity distinct from its participants."@en,
+    "En agent, der er konstitueret gennem en organiseret social struktur, som muliggør kollektiv handling mod et fælles formål, og som har en identitet, der er forskellig fra deltagernes."@da;
+  skos:scopeNote "En organisation er en social agent, hvis handleevne udøves gennem individer eller andre agenter, der deltager i dens aktiviteter og styring. Organisationens identitet kan ikke reduceres til dens nuværende medlemmer, organisatoriske roller eller informationsrepræsentationer. En organisation kan bestå på trods af ændringer i medlemskab, intern struktur eller ledelse. Organisationer kan være formelle eller uformelle, permanente eller midlertidige og kan bestå af individer, andre organisationer eller kombinationer heraf. Juridisk anerkendelse er ikke en nødvendig betingelse for at være en organisation. Juridiske enheder, rganisatoriske enheder og organisatoriske medlemskaber skelnes gennem deres respektive klassifikationer g relationer."@da,
+    "An Organization is a social agent whose agency is exercised through individuals or other agents participating in its activities and governance. Its identity is not reducible to its current members, organizational roles or information representations. An organization may persist despite changes in membership, internal structure or leadership. Organizations may be formal or informal, permanent or temporary, and may consist of individuals, other organizations or combinations thereof. Legal recognition is not a necessary condition for being an Organization. Legal entities, organizational units and organizational memberships are distinguished through their respective classifications and relationships and handled in their respective models"@en;
+  skos:inScheme :Core-Concepts;
+  skos:prefLabel "Organization"@en, "Organisation"@da, "Organisatie"@nl;
+  skos:editorialNote "The definition synthesizes UFO's treatment of social agency and organizational identity, FOAF's classification of organizations as agents, and the W3C Organization Ontology's mphasis on collective purpose and organizational structure. PROV-O contributes the perspective of organizations as gents to whom activities may be attributed. Schema.org provides descriptive interoperability, while GLEIF distinguishes legal recognition and dentification from organizational identity. The definition deliberately avoids making legal status, formal governance, specific membership structures or organizational permanence necessary conditions for being an Organization."@en,
+    "Definitionen sammenfatter UFO's forståelse af social andleevne og organisatorisk identitet, FOAF's klassifikation af organisationer som agenter samt W3C Organization Ontologys ægt på fælles formål og organisatorisk struktur. PROV-O bidrager med perspektivet om organisationer som genter, der kan tilskrives aktiviteter. Schema.org understøtter beskrivelsesmæssig interoperabilitet, ens GLEIF adskiller juridisk anerkendelse og identifikation fra organisatorisk identitet. Definitionen undgår bevidst at gøre juridisk status, ormel styring, bestemte medlemsstrukturer eller organisatorisk permanens til nødvendige betingelser or at være en organisation."@da;
+  skos:broader :Agent;
+  dct:references <http://xmlns.com/foaf/spec/>, <https://www.w3.org/TR/vocab-org/>,
+    <https://doi.org/10.3233/AO-210256>, <https://schema.org/Organization>, <https://www.w3.org/TR/prov-o/>,
+    <https://www.w3.org/TR/vcard-rdf/>, <https://www.gleif.org/ontology/Base/GLEIF> .
+
+<https://models.SAAI.dk/Foundation/Vocabulary> a owl:Ontology;
+  rdfs:label "SAAI Basic Concepts"@en;
+  owl:imports <http://www.w3.org/2004/02/skos/core>;
+  owl:versionInfo "1.0.0"^^xsd:string;
+  dct:title "SAAI - Foundational concepts"@en;
+  dct:description "The concepts SAAI is using to describe the most important entities in the SAAI space"@en;
+  dct:creator "Henri Nooyen"@da;
+  dct:created "2026-11-20"^^xsd:date;
+  dct:identifier "SAAI-FOUNDATION-VOCABULARY"^^xsd:string;
+  dct:publisher "SAAI konsortium"@da;
+  dct:audience "Dataejere"@da, "Forretningsarkitekter"@da, "Informationsarkitekter"@da,
+    "Projektledere"@da;
+  dct:coverage "Higher Education Institutions"^^xsd:string;
+  dct:license <https://creativecommons.org/licenses/by/4.0/>;
+  dct:modified "2026-11-20"^^xsd:date;
+  dct:status "Draft"^^xsd:string;
+  dct:hasPart :Core-Concepts, :ProcessConcepts .
+
+:Entity a skos:Concept;
+  skos:definition "Any physical, digital, conceptual or otherwise identifiable thing."^^xsd:string;
+  skos:inScheme :Core-Concepts;
+  skos:topConceptOf :Core-Concepts;
+  skos:prefLabel "entity"@en, "entitet"@da;
+  skos:narrower :Object .
+
+:Object a skos:Concept;
+  skos:definition "A non-agentive entity that cannot hold roles, mandates, or responsibilities."@en;
+  skos:scopeNote "These can be physical or digital things."^^xsd:string;
+  skos:inScheme :Core-Concepts;
+  skos:prefLabel "Object"@en, "Objekt"@da;
+  skos:broader :Entity .
+
+:Core-Concepts a owl:NamedIndividual, skos:ConceptScheme, <%3Chttp://www.w3.org/ns/prov#%3EEntity>;
+  dct:title "SAAI Foundation Vocabulary"@en;
+  dct:description "Concepts governing the interpretation of the SAAI Foundation structural models."@en;
+  skos:hasTopConcept :Entity, :Situation, :Event, :Agent, :Relationship;
+  skos:prefLabel "Core concepts"@en, "Kernebegreber"@da;
+  dct:created "2026-11-30"^^xsd:date;
+  dct:identifier "SAAI-FOUNDATION-VOCABULARY"^^xsd:string;
+  dct:publisher "SAAI Community"@en;
+  <http://www.w3.org/ns/prov#wasAttributedTo> "Henri Nooyen"^^xsd:string;
+  dct:modified "2026-12-01"^^xsd:date .
+
+:Situation a skos:Concept;
+  skos:definition "A state of affairs constituted by the properties and relationships obtaining among particular entities at a given time, independently of how that state of affairs is observed or represented."@en,
+    "Et sagsforhold, der udgøres af de egenskaber og relationer, som gør sig gældende for bestemte entiteter på et givet tidspunkt, uafhængigt af hvordan dette sagsforhold observeres eller repræsenteres."@da;
+  skos:scopeNote "A Situation represents what is the case at a particular time, rather than what happens over time. A Situation may involve one or more entities and their properties or relationships. It may persist over a temporal interval and may be established, modified or terminated as a consequence of events. A Situation is distinct from the entities involved in it, the relationships that constitute it, and the events that bring about changes. A Situation exists independently of whether it is observed, recorded or represented in an information system. The same Situation may be described or interpreted differently depending on the conceptual framework or organizational context applied."@en,
+    "En Situation beskriver, hvad der er tilfældet på et bestemt tidspunkt, snarere end hvad der sker over tid. En Situation kan omfatte en eller flere entiteter og deres egenskaber eller relationer. Den kan bestå over et tidsinterval og kan etableres, ændres eller ophøre som følge af hændelser. En Situation er forskellig fra de entiteter, der indgår i den, de relationer, der konstituerer den, og de hændelser, der medfører ændringer. En Situation eksisterer uafhængigt af, om den observeres, registreres eller repræsenteres i et informationssystem. Den samme Situation kan beskrives eller fortolkes forskelligt afhængigt af den begrebsmæssige ramme eller organisatoriske kontekst, der anvendes."@da;
+  skos:inScheme :Core-Concepts;
+  skos:topConceptOf :Core-Concepts;
+  skos:prefLabel "Situation"@en, "Situation"@da;
+  skos:editorialNote "The definition primarily draws on UFO and gUFO, where Situations are distinguished from Events and enduring entities. UFO contributes the understanding of Situations as states of affairs that obtain at particular times and may be affected by Events. DOLCE and its Descriptions and Situations (DnS) extension contribute the distinction between a Situation and the descriptions through which it is interpreted. FOAF, Schema.org and the W3C Organization Ontology do not provide directly equivalent foundational Situation classes. They contribute relevant descriptions of agents, activities and organizational circumstances. SOSA/SSN contributes the distinction between a state of affairs and observations providing information about it. The definition deliberately avoids making observation, information representation or a particular organizational interpretation necessary conditions for a Situation."@en,
+    "Definitionen bygger primært på UFO og gUFO, hvor Situationer adskilles fra Hændelser og vedvarende entiteter. UFO bidrager med forståelsen af Situationer som sagsforhold, der gør sig gældende på bestemte tidspunkter, og som kan påvirkes af Hændelser. DOLCE og udvidelsen Descriptions and Situations (DnS) bidrager med sondringen mellem en Situation og de beskrivelser, hvorigennem den fortolkes. FOAF, Schema.org og W3C Organization Ontology indeholder ikke direkte tilsvarende grundlæggende Situationsklasser. De bidrager med relevante beskrivelser af agenter, aktiviteter og organisatoriske forhold. SOSA/SSN bidrager med sondringen mellem et sagsforhold og observationer, der giver information om dette. Definitionen undgår bevidst at gøre observation, informationsrepræsentation eller en bestemt organisatorisk fortolkning til nødvendige betingelser for en Situation."@da;
+  dct:references <http://xmlns.com/foaf/spec/>, <https://www.w3.org/TR/vocab-org/>,
+    <https://doi.org/10.3233/AO-210256>, <http://purl.org/nemo/gufo#Situation>, <https://www.loa.istc.cnr.it/index.php/dolce/>,
+    <https://schema.org/>, <https://www.w3.org/TR/vocab-ssn/> .
+
+:Event a skos:Concept;
+  skos:definition "An occurrence that takes place in time, potentially involving individuals and affecting situations, independently of how the occurrence is observed or represented."@en,
+    "En hændelse, der finder sted i tid, som kan involvere individer og påvirke situationer, uafhængigt af hvordan hændelsen observeres eller repræsenteres."@da;
+  skos:scopeNote "An Event represents something that happens at a particular time or unfolds over a temporal interval, rather than a state of affairs that obtains. An Event may involve agents, entities or other individuals as participants and may consist of multiple constituent events. Events may establish, modify or terminate situations, but a change in situation is not a necessary condition for an Event. Events may be intentional or unintentional, planned or unplanned, and may occur independently of whether they are observed or recorded. An Event is distinct from the individuals participating in it, the situations it may affect, and the information representations describing it."@en,
+    "En hændelse repræsenterer noget, der sker på et bestemt tidspunkt eller udfolder sig over et tidsinterval, snarere end et sagsforhold, der gør sig gældende. En hændelse kan involvere agenter, entiteter eller andre individer som deltagere og kan bestå af flere delhændelser. Hændelser kan etablere, ændre eller bringe situationer til ophør, men en ændring i en situation er ikke en nødvendig betingelse for en hændelse. Hændelser kan være tilsigtede eller utilsigtede, planlagte eller uplanlagte og kan finde sted uafhængigt af, om de observeres eller registreres. En hændelse er forskellig fra de individer, der deltager i den, de situationer, den kan påvirke,  og de informationsrepræsentationer, der beskriver den."@da;
+  skos:inScheme :Core-Concepts;
+  skos:topConceptOf :Core-Concepts;
+  skos:prefLabel "Event"@en, "Hændelse"@da, "Gebeurtenis"@nl;
+  skos:editorialNote "The definition primarily draws on UFO's treatment of Events as perdurants and its distinction between Events and Situations. gUFO provides an OWL implementation of these foundational distinctions. DOLCE contributes the distinction between endurants and perdurants. Schema.org provides practical descriptions of scheduled and observable events. The W3C Organization Ontology contributes the ChangeEvent pattern for organizational changes. PROV-O contributes the distinction between activities, entities and agents in provenance descriptions. The Event Ontology and LODE contribute patterns for describing identifiable occurrences, their participants and their temporal and spatial context. FOAF does not define a general Event class but provides descriptions of agents that may participate in events. The definition deliberately avoids making intentional agency, observation or a change in situation necessary conditions for an Event."@en,
+    "Definitionen bygger primært på UFO's forståelse af hændelser som perduranter og sondringen mellem hændelser og situationer. gUFO giver en OWL-implementering af disse grundlæggende sondringer. DOLCE bidrager med sondringen mellem enduranter og perduranter. Schema.org bidrager med praktiske beskrivelser af planlagte og observerbare hændelser. W3C Organization Ontology bidrager med ChangeEvent-mønstret for organisatoriske ændringer. PROV-O bidrager med sondringen mellem aktiviteter, entiteter og agenter i proveniensbeskrivelser. Event Ontology og LODE bidrager med mønstre til beskrivelse af identificerbare hændelser, deres deltagere samt deres tidslige og rumlige kontekst. FOAF definerer ikke en generel hændelsesklasse, men bidrager med beskrivelser af agenter, der kan deltage i hændelser. Definitionen undgår bevidst at gøre tilsigtet handling, observation eller en ændring i en situation til nødvendige betingelser for en hændelse."@da;
+  dct:references <http://xmlns.com/foaf/spec/>, <https://www.w3.org/TR/vocab-org/>,
+    <https://doi.org/10.3233/AO-210256>, <https://www.w3.org/TR/prov-o/>, <https://www.loa.istc.cnr.it/index.php/dolce/>,
+    <http://purl.org/nemo/gufo#Event>, <https://schema.org/Event>, <http://purl.org/NET/c4dm/event.owl#Event>,
+    <http://linkedevents.org/ontology/Event> .
+
+:Role a skos:Concept;
+  skos:definition "A governable Relationship organizing Responsibilities concerning one or more Entities or Relationships."^^xsd:string;
+  skos:inScheme :ProcessConcepts;
+  skos:topConceptOf :ProcessConcepts;
+  skos:prefLabel "Role"@en .
+
+:ArtificialAgent a skos:Concept;
+  skos:inScheme :Core-Concepts;
+  skos:prefLabel "ArtificialAgent"@en;
+  skos:broader :Agent .
+
+:Agent a skos:Concept;
+  skos:definition "A category implying the capacity for action."@en;
+  skos:scopeNote "Agent is a primitive concept in the SAAI Foundation. The characterization of Agent as a category is informed by gUFO, where Agent is given as an example of a gufo:Category capable of classifying individuals of different kinds, such as persons and organizations. This is conceptual grounding and does not imply equivalence between SAAI Agent and gufo:Category."^^xsd:string;
+  skos:inScheme :Core-Concepts;
+  skos:topConceptOf :Core-Concepts;
+  skos:prefLabel "Agent"@en, "Agent"@da, "Agent"@nl;
+  skos:narrower :ArtificialAgent, :Actor;
+  dct:source <http://purl.org/nemo/gufo#> .
+
+:ProcessConcepts a owl:NamedIndividual, skos:ConceptScheme, <http://www.w3.org/ns/prov#Entity>;
+  dct:title "SAAI Foundation process vocabulary"@en;
+  dct:description "Concepts governing the interpretation of the SAAI process-related structural models."@en;
+  skos:hasTopConcept :c_5b11ca92;
+  skos:prefLabel "Process Concepts"@en, "Proces begreber"@da;
+  dct:created "2026-12-01"^^xsd:date;
+  dct:identifier "SAAI-FOUNDATION-PROCESS-VOCABULARY"^^xsd:string;
+  dct:publisher "SAAI Community"@en;
+  <http://www.w3.org/ns/prov#wasAttributedTo> "Henri Nooyen"^^xsd:string .
+
+:Actor a skos:Concept;
+  skos:definition "An agent performing one or more Tasks in a Process Instance under a Role defined by its governing process"@en;
+  skos:scopeNote "Actor is conceptually narrower than Agent because it characterizes an Agent in the specific context of performing Tasks in a Process Instance under a Role. This conceptual specialization does not imply that Actor is structurally a subclass of Agent. In the structural ontology, Actor is modeled as a Relationship between an Agent and a Role in the context of a Process Instance."@en;
+  skos:inScheme :ProcessConcepts;
+  skos:topConceptOf :ProcessConcepts;
+  skos:prefLabel "aktør"@da, "actor"@en;
+  skos:broader :Agent;
+  dct:source <https://arkitektur.digst.dk/aktoer> .
+
+:Relationship a skos:Concept;
+  skos:definition "an association between two or more entities and or governed elements"@en,
+    "An identifiable association between two or more individuals, established through the way in which  they are connected, interact or depend upon one another, and which may possess properties and a temporal extent of its own."@en,
+    "En identificerbar sammenhæng mellem to eller flere individer, som etableres gennem den måde, hvorpå de er forbundet, interagerer eller er afhængige af hinanden, og som kan have egne egenskaber og en tidsmæssig udstrækning."@da;
+  skos:scopeNote "Used when an association must be treated as an independently identifiable entity. Relationship entities may possess lifecycle information, provenance, evidence, classifications, responsibilities, temporal characteristics, and other attributes that cannot conveniently be attached to a simple object property."@en,
+    "A Relationship represents a particular association between individuals, rather than the property used to express that association in an ontology. A Relationship may connect agents, entities or other individuals according to its specific semantics. It may be described through its participants, roles, conditions, validity period and governing arrangements. Relationships may persist through time and may be established, modified or terminated by events. A Relationship is distinct from the individuals participating in it, the situations in which it obtains, and the information representations or RDF assertions describing it. Not every object-property assertion requires a corresponding Relationship individual. Explicit relationship instances are introduced when their identity, properties, governance or lifecycle are relevant to a competency question."@en,
+    "En relation repræsenterer en bestemt sammenhæng mellem individer og ikke den egenskab, der anvendes til at udtrykke sammenhængen i en ontologi. En relation kan forbinde agenter, entiteter eller andre individer afhængigt af dens specifikke semantik. Den kan beskrives gennem sine deltagere, roller, betingelser, gyldighedsperiode og styringsmæssige rammer. Relationer kan bestå over tid og kan etableres, ændres eller ophøre som følge af hændelser. En relation er forskellig fra de individer, der indgår i den, de situationer, hvori den gør sig gældende, og de informationsrepræsentationer eller RDF-udsagn, der beskriver den. Ikke ethvert udsagn baseret på en objektegenskab kræver et tilsvarende relationsindivid. Eksplicitte relationsinstanser introduceres, når deres identitet, egenskaber, governance eller livscyklus er relevante for et kompetencespørgsmål."@da;
+  skos:inScheme :Core-Concepts;
+  skos:topConceptOf :Core-Concepts;
+  skos:prefLabel "Relationship"@en, "Relation"@da, "Relatie"@nl;
+  skos:editorialNote "The definition synthesizes UFO's distinction between formal relations, material relations and relators. FOAF and the Relationship Vocabulary demonstrate the use of direct properties to describe associations between individuals. Schema.org contributes the Role pattern for qualifying relationships with additional information, including temporal attributes. The W3C Organization Ontology contributes the Membership pattern for representing organizational relationships as identifiable instances. gUFO provides an OWL implementation of relators and mediation. PROV-O contributes qualified relationship patterns for provenance and attribution. RDF 1.2 contributes mechanisms for describing RDF statements, which must remain distinct from the real-world relationships those statements describe. SAAI Relationship is not declared equivalent to UFO Relator. The exact correspondence remains subject to further analysis and operational validation."@en,
+    "Definitionen sammenfatter UFO's sondring mellem formelle relationer, materielle relationer og relatorer. FOAF og Relationship Vocabulary demonstrerer anvendelsen af direkte egenskaber til at beskrive sammenhænge mellem individer. Schema.org bidrager med Role-mønstret til at kvalificere relationer med yderligere information, herunder tidsmæssige egenskaber. W3C Organization Ontology bidrager med Membership-mønstret til at repræsentere organisatoriske relationer som identificerbare instanser. gUFO giver en OWL-implementering af relatorer og mediation. PROV-O bidrager med kvalificerede relationsmønstre til proveniens og tilskrivning. RDF 1.2 bidrager med mekanismer til at beskrive RDF-udsagn, som skal holdes adskilt fra de relationer i virkeligheden, som udsagnene beskriver. SAAI Relationship erklæres ikke ækvivalent med UFO Relator. Den præcise sammenhæng kræver yderligere analyse og operationel validering."@da;
+  dct:references <http://xmlns.com/foaf/spec/>, <https://www.w3.org/TR/vocab-org/>,
+    <https://doi.org/10.3233/AO-210256>, <https://www.w3.org/TR/prov-o/>, <https://nemo-ufes.github.io/gufo/>,
+    <http://purl.org/vocab/relationship/>, <https://schema.org/Role>, <https://www.w3.org/TR/rdf12-concepts/> .
