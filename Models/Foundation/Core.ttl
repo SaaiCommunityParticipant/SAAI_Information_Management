@@ -1,0 +1,276 @@
+@prefix : <https://models.SAAI.dk/Foundation/Core#> .
+@prefix grddl: <http://www.w3.org/2003/g/data-view#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix voc: <https://models.SAAI.dk/Foundation/Vocabulary#> .
+
+<https://models.SAAI.dk/Foundation/Core> a owl:Ontology;
+  rdfs:label "SAAI - Foundation - Core"^^xsd:string;
+  owl:versionInfo "1.0.0"^^xsd:string;
+  <http://purl.org/dc/terms/audience> "Enterprise architect"@en, "Information architect"@en;
+  <http://purl.org/dc/terms/contributor> ""^^xsd:string;
+  <http://purl.org/dc/terms/coverage> "Foundational structures for organizations"^^xsd:string;
+  <http://purl.org/dc/terms/created> "2026-11-07"^^xsd:date;
+  <http://purl.org/dc/terms/creator> "Henri Nooyen"@en;
+  <http://purl.org/dc/terms/description> "The foundational ontology for Semantic Architecture & AI Infrastructure, defining the minimal structural categories used across SAAI ontologies, including entities, relationships, events, situations, roles, boundaries, spaces and landscapes."@en;
+  <http://purl.org/dc/terms/identifier> "SAAI-FOUNDATION-CORE"^^xsd:string;
+  <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/>;
+  <http://purl.org/dc/terms/modified> "2026-12-11"^^xsd:string;
+  <http://purl.org/dc/terms/publisher> "SAAI Konsortium"@en;
+  <http://purl.org/dc/terms/status> "Published"^^xsd:string;
+  <http://purl.org/dc/terms/subject> "Core entities in the SAAI ontology landscape"@en;
+  <http://purl.org/dc/terms/title> "SAAI - Core ontology"@en .
+
+:ArtificialAgent a owl:Class;
+  rdfs:subClassOf :Agent;
+  rdfs:label "AI-Agent"@en;
+  :hasConcept voc:ArtificialAgent .
+
+:Agent a owl:Class;
+  rdfs:label "Agent"^^xsd:string;
+  rdfs:comment "Agents can act within a given mandate. The term is therefore broader than AI-agents alone"^^xsd:string;
+  owl:disjointWith :Relationship, :Event, :Situation;
+  :hasConcept voc:Agent .
+
+:hasConcept a owl:AnnotationProperty;
+  rdfs:comment "Relates a structural ontology element to a concept that provides semantic meaning or classification for that element."^^xsd:string .
+
+:Relationship a owl:Class;
+  rdfs:label "Relationship"@en;
+  rdfs:comment "Structural realization of the Relationship concept. Serves as the superclass for relationship entities such as EmploymentRelationship, ResponsibilityAssignment, GovernanceMandate, and OwnershipAssignment."^^xsd:string;
+  owl:disjointWith :Agent, :Entity, :Event, :Situation;
+  :hasConcept voc:Relationship .
+
+[] a owl:Restriction;
+  owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger;
+  owl:onClass [ a owl:Class;
+      owl:unionOf [ a rdf:List;
+          rdf:first :Entity;
+          rdf:rest [ a rdf:List;
+              rdf:first :Relationship;
+              rdf:rest [ a rdf:List;
+                  rdf:rest [ a rdf:List;
+                      rdf:first :Event;
+                      rdf:rest [ a rdf:List;
+                          rdf:first :Situation;
+                          rdf:rest [ a rdf:List;
+                              rdf:first :Agent;
+                              rdf:rest rdf:nil
+                            ]
+                        ]
+                    ]
+                ]
+            ]
+        ]
+    ];
+  owl:onProperty :hasRelationshipParticipant .
+
+:Entity a owl:Class;
+  rdfs:label "Entity"^^xsd:string;
+  rdfs:comment "Any physical, digital, conceptual or otherwise identifiable thing SDU reasons about structurally or semantically."^^xsd:string;
+  owl:disjointWith :Relationship, :Event, :Situation;
+  :hasConcept voc:Entity .
+
+:Event a owl:Class;
+  rdfs:label "Event"@en;
+  owl:disjointWith :Agent, :Relationship, :Entity, :Situation;
+  :hasConcept voc:Event .
+
+:Situation a owl:Class;
+  rdfs:label "Situation"@en;
+  owl:disjointWith :Agent, :Relationship, :Entity, :Event;
+  :hasConcept voc:Situation .
+
+:hasRelationshipParticipant a owl:ObjectProperty;
+  rdfs:label "has relationship participant"@en;
+  rdfs:range [ a owl:Class;
+      owl:unionOf [ a rdf:List;
+          rdf:first :Agent;
+          rdf:rest [ a rdf:List;
+              rdf:first :Relationship;
+              rdf:rest [ a rdf:List;
+                  rdf:first :Event;
+                  rdf:rest [ a rdf:List;
+                      rdf:first :Situation;
+                      rdf:rest [ a rdf:List;
+                          rdf:first :Entity;
+                          rdf:rest rdf:nil
+                        ]
+                    ]
+                ]
+            ]
+        ]
+    ];
+  rdfs:domain :Relationship;
+  owl:inverseOf :isParticipantInRelationship .
+
+:isParticipantInRelationship a owl:ObjectProperty;
+  rdfs:label "is participant in relationship"@en;
+  rdfs:range :Relationship;
+  rdfs:domain [ a owl:Class;
+      owl:unionOf [ a rdf:List;
+          rdf:first :Agent;
+          rdf:rest [ a rdf:List;
+              rdf:first :Relationship;
+              rdf:rest [ a rdf:List;
+                  rdf:first :Event;
+                  rdf:rest [ a rdf:List;
+                      rdf:first :Situation;
+                      rdf:rest [ a rdf:List;
+                          rdf:first :Entity;
+                          rdf:rest rdf:nil
+                        ]
+                    ]
+                ]
+            ]
+        ]
+    ];
+  owl:inverseOf :hasRelationshipParticipant .
+
+:Organization a owl:Class;
+  rdfs:subClassOf :Agent;
+  rdfs:label "Organization"^^xsd:string;
+  :hasConcept voc:Organization .
+
+:Person a owl:Class;
+  rdfs:subClassOf :Agent;
+  rdfs:label "Person"^^xsd:string;
+  :hasConcept voc:Person .
+
+:representedBy a owl:AnnotationProperty;
+  rdfs:comment "A property pointing to one or more artefacts a class or object property is described by"^^xsd:string .
+
+:Landscape a owl:Class;
+  rdfs:subClassOf :Entity;
+  rdfs:label "Landscape"@en;
+  :hasConcept voc:Landscape .
+
+:Space a owl:Class;
+  rdfs:subClassOf :Entity;
+  rdfs:label "Space"@en;
+  rdfs:comment "A structurally delimited universe of possible participation and configuration."^^xsd:string;
+  :hasConcept voc:Space .
+
+:isLandscapeElementIn a owl:ObjectProperty;
+  rdfs:range :Landscape;
+  rdfs:domain [ a owl:Class;
+      owl:unionOf [ a rdf:List;
+          rdf:first :Agent;
+          rdf:rest [ a rdf:List;
+              rdf:first :Relationship;
+              rdf:rest [ a rdf:List;
+                  rdf:first :Event;
+                  rdf:rest [ a rdf:List;
+                      rdf:first :Situation;
+                      rdf:rest [ a rdf:List;
+                          rdf:first :Entity;
+                          rdf:rest rdf:nil
+                        ]
+                    ]
+                ]
+            ]
+        ]
+    ];
+  owl:inverseOf :landscapeIncludesEntity;
+  :hasConcept voc:Boundary .
+
+:landscapeIncludesEntity a owl:ObjectProperty;
+  rdfs:range [ a owl:Class;
+      owl:unionOf [ a rdf:List;
+          rdf:first :Agent;
+          rdf:rest [ a rdf:List;
+              rdf:first :Relationship;
+              rdf:rest [ a rdf:List;
+                  rdf:first :Event;
+                  rdf:rest [ a rdf:List;
+                      rdf:first :Situation;
+                      rdf:rest [ a rdf:List;
+                          rdf:first :Entity;
+                          rdf:rest rdf:nil
+                        ]
+                    ]
+                ]
+            ]
+        ]
+    ];
+  rdfs:domain :Landscape;
+  owl:inverseOf :isLandscapeElementIn;
+  :hasConcept voc:Boundary .
+
+:isSpaceElementIn a owl:ObjectProperty;
+  rdfs:range :Space;
+  rdfs:domain [ a owl:Class;
+      owl:unionOf [ a rdf:List;
+          rdf:first :Agent;
+          rdf:rest [ a rdf:List;
+              rdf:first :Relationship;
+              rdf:rest [ a rdf:List;
+                  rdf:first :Event;
+                  rdf:rest [ a rdf:List;
+                      rdf:first :Situation;
+                      rdf:rest [ a rdf:List;
+                          rdf:first :Entity;
+                          rdf:rest rdf:nil
+                        ]
+                    ]
+                ]
+            ]
+        ]
+    ];
+  owl:inverseOf :spaceIncludesEntity;
+  :hasConcept voc:Boundary .
+
+:spaceIncludesEntity a owl:ObjectProperty;
+  rdfs:range [ a owl:Class;
+      owl:unionOf [ a rdf:List;
+          rdf:first :Agent;
+          rdf:rest [ a rdf:List;
+              rdf:first :Relationship;
+              rdf:rest [ a rdf:List;
+                  rdf:first :Event;
+                  rdf:rest [ a rdf:List;
+                      rdf:first :Situation;
+                      rdf:rest [ a rdf:List;
+                          rdf:first :Entity;
+                          rdf:rest rdf:nil
+                        ]
+                    ]
+                ]
+            ]
+        ]
+    ];
+  rdfs:domain :Space;
+  owl:inverseOf :isSpaceElementIn;
+  :hasConcept voc:Boundary .
+
+:isSubsetOf a owl:ObjectProperty;
+  rdfs:range :Space;
+  rdfs:domain :Landscape .
+
+:mayActAsAgent a owl:ObjectProperty;
+  rdfs:range :Agent;
+  rdfs:domain :Object .
+
+:Object a owl:Class;
+  rdfs:subClassOf :Entity;
+  rdfs:label "Object"^^xsd:string;
+  :hasConcept voc:Object .
+
+:realizes a owl:ObjectProperty;
+  rdfs:range :Object;
+  rdfs:domain :Event .
+
+:Instantiates a owl:ObjectProperty;
+  rdfs:range :Object;
+  rdfs:domain :Object .
+
+:validFrom a owl:DatatypeProperty;
+  rdfs:range xsd:date;
+  rdfs:domain :Relationship .
+
+:validTo a owl:DatatypeProperty;
+  rdfs:range xsd:date;
+  rdfs:domain :Relationship .
